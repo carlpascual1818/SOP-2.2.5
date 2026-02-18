@@ -99,6 +99,9 @@
         </div>
       `;
       
+      // Append first, THEN get canvas
+      app.appendChild(container);
+      
       const canvas = document.getElementById('ndaCanvas');
       const signaturePad = new SignaturePad(canvas);
       
@@ -115,6 +118,8 @@
         currentStep = 3;
         render();
       };
+      
+      return; // Don't append again at the end
     }
     
     else if (currentStep === 3) {
@@ -156,6 +161,9 @@
           <div id="contractMsg"></div>
         </div>
       `;
+      
+      // Append first, THEN get canvas
+      app.appendChild(container);
       
       const canvas = document.getElementById('contractCanvas');
       const signaturePad = new SignaturePad(canvas);
@@ -203,10 +211,14 @@
           btn.textContent = 'Sign & Complete';
         }
       };
+      
+      return; // Don't append again at the end
     }
     
-    app.appendChild(container);
-  }
+    // Only append for step 1 (welcome screen)
+    if (currentStep === 1) {
+      app.appendChild(container);
+    }
 
   render();
 })();
