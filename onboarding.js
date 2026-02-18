@@ -219,6 +219,6 @@
     if (currentStep === 1) {
       app.appendChild(container);
     }
-
+  }
   render();
 })();
