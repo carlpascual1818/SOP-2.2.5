@@ -219,6 +219,7 @@
     if (currentStep === 1) {
       app.appendChild(container);
     }
-  }
-  render();
+  }  // Close render() function
+
+  render();  // Call it to start
 })();
