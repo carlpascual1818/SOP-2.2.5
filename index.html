@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>SOP Portal</title>
+</head>
+<body>
+<script src="./config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  (async function(){
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const { data: { session } } = await sb.auth.getSession();
+    
+    if (!session) {
+      window.location.href = "login.html";
+      return;
+    }
+    
+    // Check if user has signed documents
+    const { data: signatures } = await sb
+      .from('user_signatures')
+      .select('document_type')
+      .eq('user_email', session.user.email);
+    
+    const signedNDA = signatures?.some(s => s.document_type === 'NDA');
+    const signedContract = signatures?.some(s => s.document_type === 'Contract');
+    
+    if (!signedNDA || !signedContract) {
+      window.location.href = "onboarding.html";
+    } else {
+      window.location.href = "company.html";
+    }
+  })();
+</script>
+</body>
+</html>

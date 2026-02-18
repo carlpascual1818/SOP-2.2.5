@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>SOP - SOP Portal</title>
+  <link rel="stylesheet" href="./style.css"/>
+</head>
+<body>
+<div id="app"></div>
+
+<script src="./config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-client.js"></script>
+<script src="./app-shell.js"></script>
+<script src="./utils.js"></script>
+<script>
+(async function(){
+  const u = await AppShell.requireAuth();
+  if (!u) return;
+
+  const sopId = new URLSearchParams(window.location.search).get('id');
+  if (!sopId) {
+    window.location.href = 'company.html';
+    return;
+  }
+
+  const { data: sop, error } = await window.sb
+    .from('sop_pages')
+    .select('*')
+    .eq('id', sopId)
+    .single();
+
+  if (error || !sop) {
+    window.location.href = 'company.html';
+    return;
+  }
+
+  const page = await AppShell.renderShell({ title: sop.title });
+
+  const section = AppShell.el("div", {class: "section"});
+  
+  section.innerHTML = `
+    <div class="section-header">
+      <div class="section-title">${Utils.escapeHtml(sop.title)}</div>
+      <div class="section-subtitle">Standard Operating Procedure</div>
+    </div>
+    <div class="section-content content">
+      ${sop.content?.text || '<p class="placeholder">No content available.</p>'}
+    </div>
+  `;
+  
+  page.appendChild(section);
+})();
+</script>
+</body>
+</html>
